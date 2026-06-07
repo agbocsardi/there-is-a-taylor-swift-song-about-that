@@ -97,9 +97,9 @@ def load_lyric_lines(data_dir: Path | None = None) -> list[dict]:
 
 def connect(db_path: Path | None = None):
     con = duckdb.connect(str(db_path or default_db_path()))
-    con.execute("SET hnsw_enable_experimental_persistence = true")
     con.install_extension("vss")
     con.load_extension("vss")
+    con.execute("SET hnsw_enable_experimental_persistence = true")
     return con
 
 
