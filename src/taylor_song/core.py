@@ -130,9 +130,20 @@ def build_database(data_dir: Path | None = None, db_path: Path | None = None) ->
     return len(df)
 
 
+def has_index(db_path: Path) -> bool:
+    if not db_path.exists():
+        return False
+    con = connect(db_path)
+    exists = con.execute(
+        "SELECT count(*) FROM information_schema.tables WHERE table_name = 'lyric_lines'"
+    ).fetchone()[0]
+    con.close()
+    return bool(exists)
+
+
 def search(query: str, top_k: int = 5, db_path: Path | None = None) -> pd.DataFrame:
     db_path = db_path or default_db_path()
-    if not db_path.exists():
+    if not has_index(db_path):
         build_database(db_path=db_path)
 
     model = SentenceTransformer(MODEL_NAME)
