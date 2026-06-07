@@ -124,7 +124,19 @@ def build_database(data_dir: Path | None = None, db_path: Path | None = None) ->
 
     con = connect(db_path)
     con.execute("DROP TABLE IF EXISTS lyric_lines")
-    con.execute("CREATE TABLE lyric_lines AS SELECT * FROM df")
+    con.execute(
+        """
+        CREATE TABLE lyric_lines AS
+        SELECT
+            album,
+            song,
+            line_no,
+            lyric,
+            source_path,
+            embedding::FLOAT[384] AS embedding
+        FROM df
+        """
+    )
     con.execute("CREATE INDEX lyric_embedding_idx ON lyric_lines USING HNSW (embedding)")
     con.close()
     return len(df)
@@ -157,9 +169,9 @@ def search(query: str, top_k: int = 5, db_path: Path | None = None) -> pd.DataFr
             song,
             album,
             source_path,
-            array_cosine_similarity(embedding, ?::FLOAT[]) AS score
+            array_cosine_similarity(embedding, ?::FLOAT[384]) AS score
         FROM lyric_lines
-        ORDER BY array_cosine_distance(embedding, ?::FLOAT[])
+        ORDER BY array_cosine_distance(embedding, ?::FLOAT[384])
         LIMIT ?
         """,
         [query_embedding, query_embedding, top_k],
