@@ -1,0 +1,22 @@
+[project]
+name = "there-is-a-taylor-swift-song-about-that"
+version = "0.1.0"
+description = "Local Taylor Swift lyric similarity search"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=1.1.0",
+    "marimo>=0.10.0",
+    "pandas>=2.2.0",
+    "sentence-transformers>=3.0.0",
+]
+
+[project.scripts]
+taylor-song-about-this = "taylor_song.cli:main"
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
