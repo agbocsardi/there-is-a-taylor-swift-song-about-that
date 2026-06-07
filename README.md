@@ -32,6 +32,18 @@ git clone git@github.com:agbocsardi/there-is-a-taylor-swift-song-about-that.git
 cd there-is-a-taylor-swift-song-about-that
 ```
 
+Build the local index:
+
+```bash
+uv run taylor-song-about-this build
+```
+
+Search from the CLI:
+
+```bash
+uv run taylor-song-about-this search "I am tired but still dramatic" --top-k 5
+```
+
 Run the marimo app:
 
 ```bash
@@ -44,7 +56,7 @@ Or open it interactively:
 uv run marimo edit app.py
 ```
 
-The first run will:
+The first build will:
 
 1. Clone the lyrics dataset into `data/Taylor-Swift-Lyrics/`
 2. Parse lyric `.txt` files into individual lyric lines
@@ -56,15 +68,24 @@ Subsequent runs reuse the local dataset and DuckDB database.
 
 ## Usage
 
-Edit the `query` and `top_k` controls in the marimo app.
-
-The output shows:
+CLI output shows:
 
 - similarity score
 - lyric line
 - song
 - album
-- source file path
+
+The marimo app gives the same search in a small interactive UI.
+
+## Agent skill
+
+This repo includes a local agent skill at:
+
+```text
+skills/taylor-swift-song-about-this/SKILL.md
+```
+
+Install or symlink that skill into an agent skills directory if you want an assistant to answer the meme directly. The skill tells the agent to call the local CLI instead of guessing from memory.
 
 ## Notes
 
