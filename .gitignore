@@ -1,0 +1,15 @@
+# Lyrics data is cloned from ishijo/Taylor-Swift-Lyrics at install time —
+# the corpus is copyrighted and we never want to accidentally commit it.
+data/
+
+# DuckDB build artifacts (embeddings index, lyrics table)
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Marimo
+.marimo/
