@@ -12,6 +12,12 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command")
 
     build_parser = subparsers.add_parser("build", help="Build/rebuild the local DuckDB index")
+    build_parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Only index the first N lyric lines; useful for smoke tests.",
+    )
     build_parser.set_defaults(command="build")
 
     search_parser = subparsers.add_parser("search", help="Search for matching lyric lines")
@@ -22,7 +28,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "build":
-        n_lines = build_database()
+        n_lines = build_database(limit=args.limit)
         print(f"Built lyric index with {n_lines:,} lines.")
         return
 

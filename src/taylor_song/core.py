@@ -103,10 +103,16 @@ def connect(db_path: Path | None = None):
     return con
 
 
-def build_database(data_dir: Path | None = None, db_path: Path | None = None) -> int:
+def build_database(
+    data_dir: Path | None = None,
+    db_path: Path | None = None,
+    limit: int | None = None,
+) -> int:
     data_dir = ensure_dataset(data_dir)
     db_path = db_path or default_db_path()
     rows = load_lyric_lines(data_dir)
+    if limit is not None:
+        rows = rows[:limit]
     if not rows:
         raise RuntimeError("No lyric lines found. Check the dataset layout.")
 
