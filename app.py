@@ -52,14 +52,20 @@ def _(mo):
 @app.cell
 def _(build_database, default_db_path, mo):
     db_path = default_db_path()
+    build_limit = mo.ui.number(
+        value=300,
+        start=1,
+        stop=100000,
+        label="Build limit; 300 for smoke test, blank/full rebuild from CLI for whole corpus",
+    )
     rebuild = mo.ui.run_button(label="Rebuild lyric database")
     if rebuild.value or not db_path.exists():
         with mo.status.spinner("Building lyric database..."):
-            n_lines = build_database(db_path=db_path)
+            n_lines = build_database(db_path=db_path, limit=int(build_limit.value))
         mo.md(f"Built `{db_path.name}` with **{n_lines:,}** lyric lines.")
     else:
         mo.md(f"Using existing `{db_path.name}`. Click the button to rebuild it.")
-    rebuild
+    mo.vstack([build_limit, rebuild])
     return db_path, rebuild
 
 

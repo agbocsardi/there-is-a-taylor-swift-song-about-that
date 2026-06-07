@@ -32,7 +32,14 @@ git clone git@github.com:agbocsardi/there-is-a-taylor-swift-song-about-that.git
 cd there-is-a-taylor-swift-song-about-that
 ```
 
-Build the local index:
+Build a tiny smoke-test index first:
+
+```bash
+uv run taylor-song-about-this build --limit 300
+uv run taylor-song-about-this search "I am tired but still dramatic" --top-k 3
+```
+
+Build the full local index:
 
 ```bash
 uv run taylor-song-about-this build
