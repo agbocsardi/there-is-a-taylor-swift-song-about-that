@@ -17,6 +17,9 @@ taylor-song-about-this = "taylor_song.cli:main"
 [tool.uv]
 package = true
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/taylor_song"]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
