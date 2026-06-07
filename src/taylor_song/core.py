@@ -126,14 +126,20 @@ def build_database(data_dir: Path | None = None, db_path: Path | None = None) ->
     con.execute("DROP TABLE IF EXISTS lyric_lines")
     con.execute(
         """
-        CREATE TABLE lyric_lines AS
-        SELECT
-            album,
-            song,
-            line_no,
-            lyric,
-            source_path,
-            embedding::FLOAT[384] AS embedding
+        CREATE TABLE lyric_lines (
+            album TEXT,
+            song TEXT,
+            line_no INTEGER,
+            lyric TEXT,
+            source_path TEXT,
+            embedding FLOAT[384]
+        )
+        """
+    )
+    con.execute(
+        """
+        INSERT INTO lyric_lines
+        SELECT album, song, line_no, lyric, source_path, embedding::FLOAT[384]
         FROM df
         """
     )
